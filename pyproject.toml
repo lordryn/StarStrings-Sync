@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "starstrings-sync"
+version = "1.0.0"
+description = "One-click conflict-free StarStrings installer, Data.p4k merger, and Delphi Rep Tab % ruler for Star Citizen."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "zstandard>=0.22.0; python_version < '3.14'",
+]
+
+[project.urls]
+Homepage = "https://github.com/lordryn/StarStrings-Sync"
+Upstream = "https://github.com/MrKraken/StarStrings"
+
+[project.scripts]
+starstrings-sync = "starstrings_sync.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["starstrings_sync*"]

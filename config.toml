@@ -1,0 +1,37 @@
+# StarStrings-Sync Configuration
+# Leave sc_root = "auto" to auto-detect Star Citizen via RSI Launcher logs or any drive (C:..Z:),
+# or set an explicit folder such as: sc_root = 'D:\Games\Roberts Space Industries\StarCitizen'
+sc_root = "auto"
+default_channels = ["LIVE"]
+
+[channel_branches]
+LIVE = "master"
+PTU = "sc-ptu"
+EPTU = "sc-ptu"
+HOTFIX = "master"
+TECH-PREVIEW = "sc-ptu"
+
+[modules]
+# Contracts QoL: [BP] tags, blueprint reward pools, reputation payouts, hostile ships, hauling To->From, cooldowns
+contracts = true
+
+# Bounty target ship breakdown on danger rating strings (VLRT .. ERT)
+danger_ratings = true
+
+# Mining QoL: Ore RS values, shortened mining scan HUD labels, (Raw) ore normalization, mining/refueling journal tips
+mining = true
+
+# Delphi Rep Tab Bar % & XP Ruler: extracts live standing curves from Data\Game2.dcb inside Data.p4k
+# Adds compact unlock spans ("[T3 • 3.6k]") on rank cards + full 10% bar steps, % of Max, & bonus pay tables in faction dossiers
+rep_tab = true
+
+# Dynamic prefixing ONLY onto live Data.p4k item names (never overwrites base item names!)
+components_prefix = true          # e.g., "Mil/1/D <Live Vanilla Name>"
+component_brackets = false        # Set true if you prefer "[Mil/1/D] <Live Vanilla Name>"
+ordnance_prefix = true            # e.g., "[EM2] <Live Vanilla Name>"
+illegal_commodities_prefix = true # e.g., "<EM3>[!]</EM3> <Live Vanilla Name>"
+
+# Safety guards (keep false to prevent borked/truncated item names and UI button nag text)
+allow_full_item_renames = false   # Blocks prefixless item rewrites (e.g. MultiTool attachment truncations)
+replace_menu_play_button = false  # Keeps "Play Star Citizen" button clean
+stamp_pu_version = true           # Appends " | StarStrings Synced" to Frontend_PU_Version in main menu
