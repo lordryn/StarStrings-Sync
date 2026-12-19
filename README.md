@@ -1,90 +1,88 @@
-# StarStrings-Sync — One-Click Conflict-Free Updater for Star Citizen
+# StarStrings-Sync
 
-**StarStrings-Sync** is a fast (~4–7 second), conflict-free installer and patch updater for [MrKraken's StarStrings](https://github.com/MrKraken/StarStrings) community localization pack—plus live **mobiGlas Rep (Delphi) Unlock Bar & `%` Rulers** extracted directly from your installed `Data.p4k`.
+**One-click installer and updater for [MrKraken's StarStrings](https://github.com/MrKraken/StarStrings) in Star Citizen — without broken `@item_Name` text or overwritten `user.cfg` settings.**
 
-Instead of overwriting your entire ~95,000-line `global.ini` with a static `.zip` download (which breaks new items, ships, and contracts whenever CIG drops a patch or hotfix), **StarStrings-Sync extracts your exact installed `global.ini` straight out of `Data.p4k`** and selectively merges StarStrings onto your live game baseline.
+Normally, installing a custom `global.ini` pack after a Star Citizen patch or hotfix can cause newly added ships, items, or missions to show up with broken names—and extracting a `.zip` directly into your game folder can overwrite your custom `user.cfg`.
 
----
-
-## Why Use StarStrings-Sync?
-
-Installing static `global.ini` packs manually causes four common issues every patch cycle:
-
-1. **Zero Missing `@item_Name...` Placeholders on New Patches / PTU**: Static `global.ini` downloads delete any string keys CIG added since the pack was built. StarStrings-Sync starts from *your* installed `Data.p4k` and guarantees **100% key parity** (`0` missing keys, `0` stale regressed strings).
-2. **Dynamic Item Prefixing (Never Borks Base Item Names)**: Instead of replacing entire item names (which strips missile tier numerals like `Dominator II-G` → `Dominator-G`, introduces typos like `QuickCool` → `QuikCool`, or truncates MultiTool attachments to `Tractorbeam`), StarStrings-Sync extracts **only the prefix tag** (`Mil/1/D`, `[EM2]`, `[!]`) and prepends it onto your live `Data.p4k` item name:
-   - `Tundra` → `Mil/1/D Tundra`
-   - `Dominator II-G Missile` → `[EM2] Dominator II-G Missile`
-   - `TruHold Tractor Beam Attachment` → `TruHold Tractor Beam Attachment` *(untouched)*
-3. **`,P` Flag, Casing & `~mission(...)` Token Drift Protection**: Automatically matches keys across `,P` suffix and capitalization changes while keeping your live `Data.p4k` key intact, and guards dynamic `~mission(...)` contract placeholders from breaking when CIG updates mission variables.
-4. **Live mobiGlas Rep (Delphi) Unlock Bar XP & `%` Rulers**: Reads `Data\Game2.dcb` directly from `Data.p4k` to annotate every Delphi rank card with its exact unlock bar XP (`Contractor [T2 • 1.4k]`, `Sr. Contractor [T3 • 3.6k]`) and adds a full `10% = ...` visual bar ruler, `% of Max` career completion, and hidden `{+5%..+20% Pay}` bonuses to the top of each faction dossier.
-5. **Non-Destructive `user.cfg` Patching**: Never overwrites your custom graphics/Vulkan `user.cfg`—only appends `g_language = english` if missing (and saves a one-time `user.cfg.starstrings.bak`).
+**StarStrings-Sync** fixes this automatically: it reads your **currently installed game files** first, applies StarStrings cleanly on top, and keeps every item's real in-game name intact.
 
 ---
 
-## Quick Start (No Python Required)
+## How to Install & Update
 
-1. Download **`StarStrings-Sync-Windows-x64.zip`** from the [**Latest Release**](../../releases/latest) and extract it anywhere (e.g., Desktop or a tools folder).
-2. Double-click **`Sync-StarStrings.exe`**.
-   - Auto-detects your `StarCitizen` installation across all drives (`C:`–`Z:`) and RSI Launcher logs.
-   - Syncs `LIVE` in ~5–7 seconds and shows a complete summary of patched keys.
-3. **After any Star Citizen patch or hotfix**: just double-click **`Sync-StarStrings.exe`** again!
+1. Go to [**Releases**](../../releases/latest) and download **`StarStrings-Sync-Windows-x64.zip`**.
+2. Extract the `.zip` anywhere (your Desktop, Downloads, or a Star Citizen tools folder).
+3. Double-click **`Sync-StarStrings.exe`**.
+
+That's it! It automatically finds your Star Citizen folder, updates **`LIVE`** in about 5 seconds, and safely enables custom text in `user.cfg` without touching your existing settings.
+
+> **After a Star Citizen patch or hotfix:** just double-click **`Sync-StarStrings.exe`** again.
 
 ---
 
-## CLI & Power-User Options
+## What It Adds In-Game
 
-You can also run `Sync-StarStrings.exe` (or `Sync-StarStrings.cmd` / `python -m starstrings_sync`) from PowerShell or Command Prompt:
+- **Better Contracts**: Shows `[BP]` blueprint indicators, potential blueprint reward pools, reputation payouts, expected enemy ships, and cleaner `From → To` hauling titles.
+- **Clean Item & Missile Tags (No Broken Names)**: Adds size/grade tags to ship components (`Mil/1/D Tundra`), tracking types to missiles (`[EM2] Dominator II-G Missile`), and `[!]` warnings on illegal cargo—**without** deleting new patch items, stripping missile numerals, or cutting off MultiTool attachment names.
+- **Mining Helpers**: Shows ore RS scan signatures, cleaner mining HUD labels, and quick mining/refueling tips in your Journal.
+- **Numbers in the Rep Tab**: Adds the actual Rep points needed for each rank card (`Contractor [T2 • 1.4k]`, `Sr. Contractor [T3 • 3.6k]`) plus a `10% = ...` bar guide and pay bonus `%` breakdown in each faction's description.
+
+---
+
+## Optional Settings (`config.toml`)
+
+Want to turn off component prefixes, Rep tab numbers, or contract edits? Open **`config.toml`** (right next to `Sync-StarStrings.exe`) in Notepad and change any option between `true` and `false`, then run `Sync-StarStrings.exe` again:
+
+```toml
+default_channels = ["LIVE"]       # Change to ["LIVE", "PTU"] to update both automatically
+
+[modules]
+contracts = true                  # Contract [BP] tags, rep payouts, enemy ships, hauling titles
+danger_ratings = true             # Ship breakdown on VLRT..ERT bounty labels
+mining = true                     # Ore RS values & shortened mining scan labels
+rep_tab = true                    # Rank point requirements & % breakdown in the Rep tab
+components_prefix = true          # "Mil/1/D" prefix on ship components
+component_brackets = false        # Set true if you prefer "[Mil/1/D]" in brackets
+ordnance_prefix = true            # "[EM2]" / "[IR1]" / "[CS3]" prefix on missiles
+illegal_commodities_prefix = true # "[!]" warning tag on illegal cargo
+```
+
+*(If Star Citizen is installed in an unusual folder and isn't found automatically, change `sc_root = "auto"` at the top of `config.toml` to your folder path, e.g. `sc_root = 'D:\Games\StarCitizen'`.)*
+
+---
+
+## How to Uninstall
+
+Delete `StarCitizen\LIVE\data\Localization\english\global.ini` (or run `Sync-StarStrings.exe uninstall` in a terminal) to immediately return to 100% stock Star Citizen text.
+
+---
+
+<details>
+<summary><b>Advanced: Command-Line Options & Running from Python</b></summary>
+
+<br>
+
+You can pass flags to `Sync-StarStrings.exe` from PowerShell or Command Prompt:
 
 ```powershell
-# Sync LIVE (default)
-.\Sync-StarStrings.exe
-
-# Sync PTU, EPTU, or every installed channel at once
+# Update PTU or all installed channels (LIVE, PTU, EPTU, HOTFIX)
 .\Sync-StarStrings.exe --channel PTU
 .\Sync-StarStrings.exe --channel ALL
 
-# Specify a custom Star Citizen directory manually
+# Point to a specific Star Citizen folder
 .\Sync-StarStrings.exe --sc-root "D:\Games\Roberts Space Industries\StarCitizen"
 
-# Check if a new Star Citizen patch or new MrKraken/StarStrings commit is available
+# Check if Star Citizen updated or if a new StarStrings update is available
 .\Sync-StarStrings.exe status
 
-# Preview merged strings without touching any game files
-.\Sync-StarStrings.exe diff --channel LIVE
+# Preview changes without modifying any game files
+.\Sync-StarStrings.exe diff
 
-# Cleanly uninstall custom global.ini and return to 100% stock strings
+# Remove custom global.ini and return to vanilla text
 .\Sync-StarStrings.exe uninstall --channel LIVE
 ```
 
----
-
-## Customization (`config.toml`)
-
-Edit `config.toml` next to `Sync-StarStrings.exe` to toggle any module on or off:
-
-```toml
-sc_root = "auto"
-default_channels = ["LIVE"]
-
-[modules]
-contracts = true                  # [BP] tags, blueprint pools, rep payouts, hostile ships, hauling To->From
-danger_ratings = true             # VLRT..ERT target ship breakdown
-mining = true                     # Ore RS values, shortened mining HUD labels, mining/refueling journal tips
-rep_tab = true                    # Live Game2.dcb Delphi Rep Tab unlock bar spans & 10% bar rulers
-components_prefix = true          # "Mil/1/D <Live Vanilla Name>"
-component_brackets = false        # Set true for "[Mil/1/D] <Live Vanilla Name>"
-ordnance_prefix = true            # "[EM2] <Live Vanilla Name>"
-illegal_commodities_prefix = true # "<EM3>[!]</EM3> <Live Vanilla Name>"
-allow_full_item_renames = false   # Keep false so base item names are never overwritten/truncated
-replace_menu_play_button = false  # Keep "Play Star Citizen" button clean
-stamp_pu_version = true           # Appends " | StarStrings Synced" to bottom-left main menu version
-```
-
----
-
-## Running From Python Source
-
-Requires **Python 3.11+** (zero external packages needed on **Python 3.14+**; installs `zstandard` automatically on Python 3.11–3.13):
+**Running from Python source** (Python 3.11+):
 
 ```powershell
 git clone https://github.com/lordryn/StarStrings-Sync.git
@@ -93,10 +91,12 @@ pip install .
 starstrings-sync
 ```
 
+</details>
+
 ---
 
 ## Credits & Disclaimer
 
-- **String Pack Upstream**: All credit for the StarStrings contract, component, ordnance, and mining string research goes to [**MrKraken (`MrKraken/StarStrings`)**](https://github.com/MrKraken/StarStrings) (inspired by [ExoAE's ScCompLangPack](https://github.com/ExoAE/ScCompLangPack) and [BeltaKoda's StarMeld](https://beltakoda.github.io/StarMeld/)).
-- **Read-Only & EAC-Safe**: StarStrings-Sync only reads `Data.p4k` and writes standard community localization files (`data\Localization\english\global.ini` and `g_language = english` in `user.cfg`) via CIG's [supported community localization mechanism](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/star-citizen-community-localization-update). It never modifies `Data.p4k` or interacts with the running game process.
-- **Unofficial Fan Project**: This is an unofficial Star Citizen fan tool, not affiliated with or endorsed by the Cloud Imperium group of companies. Use at your own discretion.
+- **StarStrings Pack**: Created and maintained by [**MrKraken (`MrKraken/StarStrings`)**](https://github.com/MrKraken/StarStrings) (inspired by [ExoAE's ScCompLangPack](https://github.com/ExoAE/ScCompLangPack) and [BeltaKoda's StarMeld](https://beltakoda.github.io/StarMeld/)).
+- **Safe & Authorised Method**: Uses CIG's [supported community localization override](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/star-citizen-community-localization-update) (`data\Localization\english\global.ini` + `g_language = english`). Never modifies `Data.p4k` or hooks into the game.
+- **Unofficial Fan Tool**: Not affiliated with or endorsed by Cloud Imperium Games. Use at your own discretion.
