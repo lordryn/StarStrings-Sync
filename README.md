@@ -8,15 +8,15 @@ Normally, installing a custom `global.ini` pack after a Star Citizen patch or ho
 
 ---
 
-## How to Install & Update
+## How to Install & Update (No Python Required)
 
-1. Go to [**Releases**](../../releases/latest) and download **`StarStrings-Sync-Windows-x64.zip`**.
+1. Go to [**Latest Release**](https://github.com/lordryn/StarStrings-Sync/releases/latest) and download **`StarStrings-Sync-Windows-x64.zip`**.
 2. Extract the `.zip` anywhere (your Desktop, Downloads, or a Star Citizen tools folder).
-3. Double-click **`Sync-StarStrings.exe`**.
+3. Open the **`StarStrings-Sync`** folder and double-click **`Sync-StarStrings.cmd`**.
 
 That's it! It automatically finds your Star Citizen folder, updates **`LIVE`** in about 5 seconds, and safely enables custom text in `user.cfg` without touching your existing settings.
 
-> **After a Star Citizen patch or hotfix:** just double-click **`Sync-StarStrings.exe`** again.
+> **After any Star Citizen patch or hotfix:** just double-click **`Sync-StarStrings.cmd`** again.
 
 ---
 
@@ -31,7 +31,7 @@ That's it! It automatically finds your Star Citizen folder, updates **`LIVE`** i
 
 ## Optional Settings (`config.toml`)
 
-Want to turn off component prefixes, Rep tab numbers, or contract edits? Open **`config.toml`** (right next to `Sync-StarStrings.exe`) in Notepad and change any option between `true` and `false`, then run `Sync-StarStrings.exe` again:
+Want to turn off component prefixes, Rep tab numbers, or contract edits? Open **`config.toml`** (in the same folder as `Sync-StarStrings.cmd`) in Notepad and change any option between `true` and `false`, then run `Sync-StarStrings.cmd` again:
 
 ```toml
 default_channels = ["LIVE"]       # Change to ["LIVE", "PTU"] to update both automatically
@@ -53,7 +53,7 @@ illegal_commodities_prefix = true # "[!]" warning tag on illegal cargo
 
 ## How to Uninstall
 
-Delete `StarCitizen\LIVE\data\Localization\english\global.ini` (or run `Sync-StarStrings.exe uninstall` in a terminal) to immediately return to 100% stock Star Citizen text.
+Double-click **`Uninstall-StarStrings.cmd`** (or delete `StarCitizen\LIVE\data\Localization\english\global.ini`) to immediately return to 100% stock Star Citizen text.
 
 ---
 
@@ -62,24 +62,24 @@ Delete `StarCitizen\LIVE\data\Localization\english\global.ini` (or run `Sync-Sta
 
 <br>
 
-You can pass flags to `Sync-StarStrings.exe` from PowerShell or Command Prompt:
+You can pass flags to `Sync-StarStrings.cmd` from PowerShell or Command Prompt:
 
 ```powershell
 # Update PTU or all installed channels (LIVE, PTU, EPTU, HOTFIX)
-.\Sync-StarStrings.exe --channel PTU
-.\Sync-StarStrings.exe --channel ALL
+.\Sync-StarStrings.cmd --channel PTU
+.\Sync-StarStrings.cmd --channel ALL
 
 # Point to a specific Star Citizen folder
-.\Sync-StarStrings.exe --sc-root "D:\Games\Roberts Space Industries\StarCitizen"
+.\Sync-StarStrings.cmd --sc-root "D:\Games\Roberts Space Industries\StarCitizen"
 
 # Check if Star Citizen updated or if a new StarStrings update is available
-.\Sync-StarStrings.exe status
+.\Sync-StarStrings.cmd status
 
 # Preview changes without modifying any game files
-.\Sync-StarStrings.exe diff
+.\Sync-StarStrings.cmd diff
 
 # Remove custom global.ini and return to vanilla text
-.\Sync-StarStrings.exe uninstall --channel LIVE
+.\Sync-StarStrings.cmd uninstall --channel LIVE
 ```
 
 **Running from Python source** (Python 3.11+):
@@ -98,5 +98,5 @@ starstrings-sync
 ## Credits & Disclaimer
 
 - **StarStrings Pack**: Created and maintained by [**MrKraken (`MrKraken/StarStrings`)**](https://github.com/MrKraken/StarStrings) (inspired by [ExoAE's ScCompLangPack](https://github.com/ExoAE/ScCompLangPack) and [BeltaKoda's StarMeld](https://beltakoda.github.io/StarMeld/)).
-- **Safe & Authorised Method**: Uses CIG's [supported community localization override](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/star-citizen-community-localization-update) (`data\Localization\english\global.ini` + `g_language = english`). Never modifies `Data.p4k` or hooks into the game.
+- **Safe & Transparent**: Bundles the official Microsoft-signed Python 3.14 embeddable runtime and plain-text scripts—no unsigned `.exe` wrappers. Uses CIG's [supported community localization override](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/star-citizen-community-localization-update) (`data\Localization\english\global.ini` + `g_language = english`) and never modifies `Data.p4k` or hooks into the game.
 - **Unofficial Fan Tool**: Not affiliated with or endorsed by Cloud Imperium Games. Use at your own discretion.
